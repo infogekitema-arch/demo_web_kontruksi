@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PT. Gekitema Jaya — Jasa Konstruksi & Sewa Alat Berat</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            navy: {
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#334155',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Transisi halus dan scrollbar rapi */
+    body { font-family: 'Inter', sans-serif; }
+    .modal-backdrop { backdrop-filter: blur(4px); }
+    .hero-bg {
+      background-image:
+        linear-gradient(90deg, rgba(15, 23, 42, 0.94) 0%, rgba(15, 23, 42, 0.80) 55%, rgba(15, 23, 42, 0.45) 100%),
+        url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1800&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <!-- Top Utility Bar -->
+    <div class="bg-slate-900 text-slate-300 text-xs py-1.5 hidden sm:block">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+        <div class="flex items-center gap-5">
+          <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-400"></i> Tersertifikasi K3 & ISO 9001:2015</span>
+          <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-amber-400"></i> Layanan Mekanik & Support 24/7</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="tel:+622188887766" class="hover:text-white flex items-center gap-1.5 transition">
+            <i data-lucide="phone" class="w-3.5 h-3.5 text-amber-400"></i> +62 21 8888 7766
+          </a>
+          <span class="text-slate-600">|</span>
+          <a href="mailto:sales@gekitemajaya.co.id" class="hover:text-white flex items-center gap-1.5 transition">
+            <i data-lucide="mail" class="w-3.5 h-3.5 text-amber-400"></i> sales@gekitemajaya.co.id
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Logo -->
+        <a href="#beranda" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center shadow-sm group-hover:bg-slate-800 transition">
+            <svg viewBox="0 0 24 24" class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 20h20" />
+              <path d="M5 20V8l7-5 7 5v12" />
+              <path d="M9 20v-6h6v6" />
+              <path d="M12 3v5" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="font-extrabold text-slate-900 tracking-tight text-sm sm:text-base">PT. GEKITEMA JAYA</div>
+            <div class="text-[11px] font-semibold text-amber-600 tracking-widest uppercase">Konstruksi & Alat Berat</div>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="#beranda" class="hover:text-slate-900 transition">Beranda</a>
+          <a href="#katalog" class="hover:text-slate-900 transition flex items-center gap-1.5">
+            Katalog Alat Berat
+            <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full">200+</span>
+          </a>
+          <a href="#portofolio" class="hover:text-slate-900 transition">Portofolio Proyek</a>
+          <a href="#kontak" class="hover:text-slate-900 transition">Hubungi Kami</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="openRfqModal({ type: 'construction_project' })" class="hidden sm:inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm transition active:scale-95">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            Minta Penawaran (RFQ)
+          </button>
+          <!-- Mobile Menu Button -->
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition" aria-label="Buka Menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-3">
+      <a href="#beranda" onclick="toggleMobileMenu()" class="block py-2 text-sm font-semibold text-slate-700 hover:text-amber-600">Beranda</a>
+      <a href="#katalog" onclick="toggleMobileMenu()" class="block py-2 text-sm font-semibold text-slate-700 hover:text-amber-600">Katalog Alat Berat</a>
+      <a href="#portofolio" onclick="toggleMobileMenu()" class="block py-2 text-sm font-semibold text-slate-700 hover:text-amber-600">Portofolio Proyek</a>
+      <a href="#kontak" onclick="toggleMobileMenu()" class="block py-2 text-sm font-semibold text-slate-700 hover:text-amber-600">Hubungi Kami</a>
+      <button onclick="toggleMobileMenu(); openRfqModal({ type: 'construction_project' })" class="w-full mt-2 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-sm py-3 rounded-xl flex items-center justify-center gap-2">
+        <i data-lucide="file-text" class="w-4 h-4"></i>
+        Minta Penawaran (RFQ)
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. BERANDA / HERO ==================== -->
+    <section id="beranda" class="relative">
+      <div class="hero-bg text-white pt-16 pb-28 md:pt-24 md:pb-36">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 backdrop-blur px-3.5 py-1.5 rounded-full text-xs font-semibold text-amber-300 mb-6">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Mitra Konstruksi & Rental Alat Berat B2B Terpercaya
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-5">
+              Konstruksi Tangguh &amp; Rental Alat Berat Terlengkap
+            </h1>
+            <p class="text-slate-200 text-base sm:text-lg leading-relaxed mb-8">
+              Solusi terpadu pembangunan infrastruktur, gedung, sipil, serta penyewaan armada alat berat prima dengan operator bersertifikasi SIO dan dukungan mobilisasi cepat ke seluruh Indonesia.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <a href="#katalog" class="inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-amber-500/20 transition">
+                <i data-lucide="truck" class="w-5 h-5"></i>
+                Jelajahi Alat Berat
+              </a>
+              <a href="#portofolio" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-6 py-3.5 rounded-xl backdrop-blur transition">
+                <i data-lucide="building-2" class="w-5 h-5"></i>
+                Layanan Konstruksi
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Quick-Search Bar -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-14 relative z-20">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-4 sm:p-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+            <div>
+              <label for="qsCategory" class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wide">Jenis Alat Berat</label>
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <select id="qsCategory" class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                  <option value="Semua">Semua Kategori</option>
+                  <option value="Excavator">Excavator</option>
+                  <option value="Crane">Mobile Crane</option>
+                  <option value="Bulldozer">Bulldozer</option>
+                  <option value="Roller">Vibratory Roller</option>
+                  <option value="Wheel Loader">Wheel Loader</option>
+                  <option value="Dump Truck">Dump Truck</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="qsLocation" class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wide">Lokasi Proyek</label>
+              <div class="relative">
+                <i data-lucide="map-pin" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input id="qsLocation" type="text" placeholder="Contoh: Cikarang, Bekasi" class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              </div>
+            </div>
+            <div>
+              <label for="qsDuration" class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wide">Durasi Sewa</label>
+              <div class="relative">
+                <i data-lucide="calendar" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <select id="qsDuration" class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                  <option value="daily">Harian (Min. 5 Hari)</option>
+                  <option value="monthly">Bulanan (30 Hari+)</option>
+                </select>
+              </div>
+            </div>
+            <button onclick="applyQuickSearch()" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-sm py-2.5 px-5 rounded-xl transition flex items-center justify-center gap-2 shadow-sm">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              Cek Ketersediaan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Kartu Ringkasan Layanan -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition group">
+            <div class="h-40 overflow-hidden relative bg-slate-900">
+              <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80" alt="Jasa Konstruksi & Sipil" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-500" />
+              <div class="absolute bottom-3 left-3 w-10 h-10 rounded-xl bg-amber-500 text-slate-900 flex items-center justify-center shadow">
+                <i data-lucide="building-2" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold text-lg text-slate-900 mb-1.5">Jasa Konstruksi &amp; Sipil</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Pengerjaan infrastruktur jalan, jembatan, gedung bertingkat, kawasan industri, dan pekerjaan tanah (<em>cut &amp; fill</em>).</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition group">
+            <div class="h-40 overflow-hidden relative bg-slate-900">
+              <img src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=800&q=80" alt="Rental Alat Berat" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-500" />
+              <div class="absolute bottom-3 left-3 w-10 h-10 rounded-xl bg-amber-500 text-slate-900 flex items-center justify-center shadow">
+                <i data-lucide="truck" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold text-lg text-slate-900 mb-1.5">Rental Alat Berat</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Sewa harian &amp; bulanan Excavator, Crane, Bulldozer, Vibratory Roller, Wheel Loader, hingga Dump Truck siap kerja.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition group">
+            <div class="h-40 overflow-hidden relative bg-slate-900">
+              <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="Operator SIO & Maintenance 24/7" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-500" />
+              <div class="absolute bottom-3 left-3 w-10 h-10 rounded-xl bg-amber-500 text-slate-900 flex items-center justify-center shadow">
+                <i data-lucide="wrench" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold text-lg text-slate-900 mb-1.5">Operator SIO &amp; Maintenance 24/7</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Seluruh unit didukung operator berlisensi SIO, sertifikat SILO aktif, dan tim mekanik siaga di lapangan.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strip Metrik Kepercayaan -->
+        <div class="mt-8 bg-white rounded-2xl border border-slate-200 p-6 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center shadow-sm">
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-amber-500">200+</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-700 mt-1">Unit Siap Kerja</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-amber-500">15+</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-700 mt-1">Tahun Pengalaman</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-amber-500">100%</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-700 mt-1">Sertifikasi K3 &amp; ISO</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-amber-500">Nasional</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-700 mt-1">Layanan Seluruh Indonesia</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. KATALOG SEWA ALAT BERAT ==================== -->
+    <section id="katalog" class="py-16 bg-white border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Armada &amp; Machinery Rental</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Katalog Sewa Alat Berat</h2>
+            <p class="text-sm text-slate-600 mt-1">Pilih unit sesuai kebutuhan proyek Anda. Klik <strong>Detail &amp; Sewa</strong> untuk menghitung estimasi biaya.</p>
+          </div>
+          <div class="relative w-full md:w-80">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="catalogSearch" oninput="renderCatalog()" type="text" placeholder="Cari nama unit atau merek..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          </div>
+        </div>
+
+        <!-- Filter Chips + Merek/Status -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+          <div id="categoryChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <!-- Diisi otomatis via JS -->
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <select id="brandFilter" onchange="renderCatalog()" class="bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400">
+              <option value="Semua">Semua Merek</option>
+              <option value="Caterpillar">Caterpillar</option>
+              <option value="Komatsu">Komatsu</option>
+              <option value="Kato">Kato</option>
+              <option value="Sakai">Sakai</option>
+              <option value="Hino">Hino</option>
+            </select>
+            <select id="statusFilter" onchange="renderCatalog()" class="bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400">
+              <option value="Semua">Semua Status</option>
+              <option value="Ready Stock">Ready Stock</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Grid Katalog -->
+        <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Diisi otomatis via JS -->
+        </div>
+        <div id="catalogEmpty" class="hidden text-center py-14 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+          <i data-lucide="search-x" class="w-10 h-10 text-slate-400 mx-auto mb-2"></i>
+          <p class="font-semibold text-slate-700">Unit tidak ditemukan</p>
+          <p class="text-sm text-slate-500 mt-1">Coba ubah kata kunci pencarian atau reset filter kategori.</p>
+          <button onclick="resetCatalogFilters()" class="mt-4 text-sm font-bold text-amber-600 hover:underline">Reset Semua Filter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. PORTOFOLIO PROYEK ==================== -->
+    <section id="portofolio" class="py-16 bg-slate-50 border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Rekam Jejak Terbukti</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Portofolio Proyek Kami</h2>
+          <p class="text-sm text-slate-600 mt-2">Dedikasi membangun infrastruktur, gedung bertingkat, jembatan, dan pekerjaan tanah di seluruh Indonesia dengan armada milik sendiri.</p>
+        </div>
+
+        <!-- Filter Kategori Proyek -->
+        <div id="projectFilters" class="flex flex-wrap justify-center gap-2 mb-8">
+          <!-- Diisi otomatis via JS -->
+        </div>
+
+        <!-- Grid Proyek -->
+        <div id="projectGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Diisi otomatis via JS -->
+        </div>
+
+        <!-- Banner CTA Bawah Portofolio -->
+        <div class="mt-12 bg-slate-900 text-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-extrabold">Siap Memulai Proyek Anda Bersama Kami?</h3>
+            <p class="text-slate-300 text-sm mt-1">Diskusikan kebutuhan jasa konstruksi atau sewa jangka panjang dengan tim engineering kami.</p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <button onclick="openRfqModal({ type: 'construction_project' })" class="bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-sm px-5 py-3 rounded-xl transition">
+              Hubungi Tim Proyek
+            </button>
+            <button onclick="showToast('Company Profile (PDF) sedang disiapkan untuk diunduh.')" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm px-5 py-3 rounded-xl transition flex items-center gap-2">
+              <i data-lucide="download" class="w-4 h-4"></i> Unduh Profil
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 6. FOOTER ==================== -->
+  <footer id="kontak" class="bg-slate-900 text-slate-300 pt-14 pb-8 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-900 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 20h20" />
+                <path d="M5 20V8l7-5 7 5v12" />
+                <path d="M9 20v-6h6v6" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-extrabold text-white text-sm tracking-tight">PT. GEKITEMA JAYA</div>
+              <div class="text-[10px] font-semibold text-amber-400 tracking-widest uppercase">Konstruksi &amp; Alat Berat</div>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Perusahaan kontraktor umum, sipil, dan penyewaan alat berat modern dengan standar keselamatan kerja K3 &amp; ISO di seluruh Indonesia.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm mb-4">Layanan Utama</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><a href="#katalog" class="hover:text-amber-400 transition">Sewa Excavator &amp; Bulldozer</a></li>
+            <li><a href="#katalog" class="hover:text-amber-400 transition">Sewa Mobile Crane &amp; Lifting</a></li>
+            <li><a href="#portofolio" class="hover:text-amber-400 transition">Kontraktor Jalan &amp; Jembatan</a></li>
+            <li><a href="#portofolio" class="hover:text-amber-400 transition">Cut &amp; Fill Kawasan Industri</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm mb-4">Navigasi Cepat</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><a href="#beranda" class="hover:text-amber-400 transition">Beranda</a></li>
+            <li><a href="#katalog" class="hover:text-amber-400 transition">Katalog Alat Berat</a></li>
+            <li><a href="#portofolio" class="hover:text-amber-400 transition">Portofolio Proyek</a></li>
+            <li><button onclick="openRfqModal({ type: 'construction_project' })" class="hover:text-amber-400 transition">Ajukan Penawaran (RFQ)</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm mb-4">Kontak &amp; Pool Armada</h4>
+          <ul class="space-y-3 text-sm text-slate-400">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+              <span>Jl. Raya Industri Jababeka Blok K-12, Cikarang, Bekasi, Jawa Barat 17530</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-amber-400 shrink-0"></i>
+              <span>+62 21 8888 7766 / +62 812 3456 7880</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="mail" class="w-4 h-4 text-amber-400 shrink-0"></i>
+              <span>sales@gekitemajaya.co.id</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
+        <div>&copy; <span id="currentYear"></span> PT. Gekitema Jaya. Seluruh hak cipta dilindungi.</div>
+        <div>Katalog &amp; RFQ Terintegrasi • Respons Cepat 24/7</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 3. MODAL DETAIL UNIT & KALKULATOR ==================== -->
+  <div id="unitModal" class="hidden fixed inset-0 z-50 overflow-y-auto modal-backdrop bg-slate-900/70 p-3 sm:p-6">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl overflow-hidden relative my-4">
+        <!-- Header Modal -->
+        <div class="flex items-center justify-between px-5 py-4 bg-slate-900 text-white">
+          <div>
+            <div class="text-xs text-amber-400 font-semibold uppercase tracking-wide" id="mUnitCategory">Kategori</div>
+            <h3 class="font-bold text-lg sm:text-xl leading-tight" id="mUnitName">Nama Unit</h3>
+          </div>
+          <button onclick="closeUnitModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition" aria-label="Tutup">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Body Modal -->
+        <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 max-h-[82vh] overflow-y-auto">
+          <!-- Kiri: Foto & Spesifikasi -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 aspect-[16/10] relative">
+              <img id="mUnitImg" src="" alt="" class="w-full h-full object-cover" />
+              <span class="absolute top-3 left-3 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                Ready Stock
+              </span>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-900 text-sm mb-3 flex items-center gap-2">
+                <i data-lucide="cpu" class="w-4 h-4 text-amber-500"></i> Spesifikasi Teknis
+              </h4>
+              <div id="mUnitSpecs" class="grid grid-cols-2 gap-3 text-sm">
+                <!-- Diisi via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Kanan: Kalkulator Estimasi -->
+          <div class="lg:col-span-5">
+            <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
+              <div class="border-b border-slate-200 pb-3">
+                <div class="text-xs font-semibold text-slate-500">Tarif Dasar Sewa</div>
+                <div class="flex items-baseline gap-1.5 mt-0.5">
+                  <span id="mUnitBasePrice" class="text-2xl font-extrabold text-slate-900">Rp 0</span>
+                  <span id="mUnitBaseUnit" class="text-xs text-slate-500 font-medium">/ Hari</span>
+                </div>
+              </div>
+
+              <!-- Pilihan Durasi -->
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Skema Durasi Sewa</label>
+                <select id="calcDurationType" onchange="onDurationTypeChange()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400">
+                  <option value="daily">Harian (Min. 5 Hari)</option>
+                  <option value="monthly">Bulanan (30 Hari / Lebih)</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label id="calcQtyLabel" class="block text-xs font-bold text-slate-700 mb-1.5">Jumlah Hari</label>
+                  <input id="calcQty" type="number" min="5" value="5" oninput="calculateEstimate()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Tanggal Mulai</label>
+                  <input id="calcStartDate" type="date" onchange="calculateEstimate()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                </div>
+              </div>
+
+              <!-- Pilihan Operator -->
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Layanan Operator</label>
+                <div class="space-y-2 text-sm">
+                  <label class="flex items-center gap-2.5 p-2.5 bg-white border border-slate-200 rounded-xl cursor-pointer hover:border-amber-400">
+                    <input type="radio" name="calcOperator" value="with" checked onchange="calculateEstimate()" class="accent-amber-500" />
+                    <div>
+                      <div class="font-semibold text-slate-800">Dengan Operator SIO</div>
+                      <div class="text-[11px] text-slate-500">+Rp 350.000/hari (atau Rp 6.500.000/bln)</div>
+                    </div>
+                  </label>
+                  <label class="flex items-center gap-2.5 p-2.5 bg-white border border-slate-200 rounded-xl cursor-pointer hover:border-amber-400">
+                    <input type="radio" name="calcOperator" value="without" onchange="calculateEstimate()" class="accent-amber-500" />
+                    <div>
+                      <div class="font-semibold text-slate-800">Unit Saja (Lepas Kunci)</div>
+                      <div class="text-[11px] text-slate-500">Tanpa biaya operator tambahan</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Lokasi Proyek</label>
+                <input id="calcLocation" type="text" placeholder="Contoh: Cikarang, Bekasi" oninput="calculateEstimate()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              </div>
+
+              <!-- Hasil Estimasi -->
+              <div class="bg-slate-900 text-white rounded-xl p-4">
+                <div class="text-xs text-slate-300">Estimasi Total Sewa</div>
+                <div id="calcTotalDisplay" class="text-2xl font-extrabold text-amber-400 mt-0.5">Rp 0</div>
+                <div id="calcSummaryText" class="text-[11px] text-slate-300 mt-1">5 Hari • Dengan Operator SIO</div>
+              </div>
+
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                <strong>Catatan:</strong> Estimasi belum termasuk BBM, biaya mobilisasi/demobilisasi (<em>lowbed</em>), serta asuransi unit opsional.
+              </p>
+
+              <!-- Tombol Konversi -->
+              <div class="space-y-2.5 pt-1">
+                <a id="calcWaLink" href="#" target="_blank" rel="noopener" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold text-sm py-3 rounded-xl flex items-center justify-center gap-2 transition shadow-sm">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  Hubungi via WhatsApp
+                </a>
+                <button onclick="openRfqFromCalculator()" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-sm py-3 rounded-xl flex items-center justify-center gap-2 transition shadow-sm">
+                  <i data-lucide="file-text" class="w-4 h-4"></i>
+                  Ajukan Penawaran Resmi (RFQ)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. MODAL FORM RFQ ==================== -->
+  <div id="rfqModal" class="hidden fixed inset-0 z-50 overflow-y-auto modal-backdrop bg-slate-900/70 p-3 sm:p-6">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden my-4">
+        <div class="flex items-center justify-between px-5 py-4 bg-slate-900 text-white">
+          <div>
+            <h3 class="font-bold text-lg">Formulir Pengajuan Penawaran (RFQ)</h3>
+            <p class="text-xs text-slate-300">Tim sales kami akan merespons maksimal 1×24 jam kerja.</p>
+          </div>
+          <button onclick="closeRfqModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition" aria-label="Tutup">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <form id="rfqForm" onsubmit="submitRfq(event)" class="p-5 sm:p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Jenis Permintaan *</label>
+              <select id="rfqType" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400">
+                <option value="equipment_rental">Sewa Alat Berat</option>
+                <option value="construction_project">Jasa Konstruksi &amp; Sipil</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Unit Terkait (Opsional)</label>
+              <input id="rfqUnit" type="text" placeholder="Contoh: CAT 320 GC" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap PIC *</label>
+              <input id="rfqName" required type="text" placeholder="Contoh: Budi Santoso" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Perusahaan *</label>
+              <input id="rfqCompany" required type="text" placeholder="PT Maju Karya" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Nomor WhatsApp Aktif *</label>
+              <input id="rfqPhone" required type="tel" placeholder="0812-3456-7890" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Lokasi Proyek *</label>
+              <input id="rfqLocation" required type="text" placeholder="Kota / Kabupaten" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Catatan / Kebutuhan Tambahan</label>
+            <textarea id="rfqNotes" rows="3" placeholder="Tuliskan detail durasi, estimasi volume pekerjaan, atau kebutuhan khusus lainnya..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"></textarea>
+          </div>
+
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <button type="button" onclick="closeRfqModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">Batal</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 text-sm font-bold transition shadow-sm flex items-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              Kirim Pengajuan RFQ
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 max-w-sm">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+    <span id="toastMsg" class="text-sm font-medium">Pesan berhasil dikirim.</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Data Katalog Alat Berat
+    const UNITS = [
+      {
+        id: 'cat-320-gc',
+        name: 'Excavator Caterpillar 320 GC',
+        category: 'Excavator',
+        brand: 'Caterpillar',
+        status: 'Ready Stock',
+        rateDaily: 2500000,
+        rateMonthly: 62000000,
+        summary: '20 Ton • Bucket 1.2 m³',
+        image: 'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=900&q=80',
+        specs: {
+          'Berat Operasional': '20.500 kg',
+          'Kapasitas Bucket': '1.2 m³',
+          'Tenaga Mesin': '145 HP (CAT C4.4)',
+          'Tahun Unit': '2022+',
+          'Jangkauan Gali': '9.880 mm',
+          'Dukungan SIO': 'Tersedia Operator SIO'
+        }
+      },
+      {
+        id: 'komatsu-pc200-8',
+        name: 'Excavator Komatsu PC200-8',
+        category: 'Excavator',
+        brand: 'Komatsu',
+        status: 'Ready Stock',
+        rateDaily: 2350000,
+        rateMonthly: 58000000,
+        summary: '20 Ton • Bucket 0.8 m³',
+        image: 'https://images.unsplash.com/photo-1579412690850-bd41cd0af397?auto=format&fit=crop&w=900&q=80',
+        specs: {
+          'Berat Operasional': '19.800 kg',
+          'Kapasitas Bucket': '0.8 m³',
+          'Tenaga Mesin': '138 HP',
+          'Tahun Unit': '2021+',
+          'Jangkauan Gali': '9.875 mm',
+          'Dukungan SIO': 'Tersedia Operator SIO'
+        }
+      },
+      {
+        id: 'kato-nk-500e',
+        name: 'Mobile Crane Kato NK-500E',
+        category: 'Crane',
+        brand: 'Kato',
+        status: 'Ready Stock',
+        rateDaily: 6500000,
+        rateMonthly: 165000000,
+        summary: 'Kapasitas 50 Ton • Boom 40m',
+        image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80',
+        specs: {
+          'Kapasitas Angkat': '50 Ton',
+          'Panjang Boom': '40 Meter',
+          'Tenaga Mesin': '350 HP',
+          'Sertifikasi': 'SILO Aktif',
+          'Tahun Unit': '2020+',
+          'Dukungan SIO': 'Wajib Operator SIO'
+        }
+      },
+      {
+        id: 'cat-d6r',
+        name: 'Bulldozer Caterpillar D6R',
+        category: 'Bulldozer',
+        brand: 'Caterpillar',
+        status: 'Ready Stock',
+        rateDaily: 3400000,
+        rateMonthly: 85000000,
+        summary: 'Blade 5.6 m³ • 185 HP',
+        image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80',
+        specs: {
+          'Berat Operasional': '21.000 kg',
+          'Kapasitas Blade': '5.6 m³',
+          'Tenaga Mesin': '185 HP',
+          'Tahun Unit': '2021+',
+          'Kondisi': 'Prima & Terawat',
+          'Dukungan SIO': 'Tersedia Operator SIO'
+        }
+      },
+      {
+        id: 'sakai-sv520',
+        name: 'Vibratory Roller Sakai SV520',
+        category: 'Roller',
+        brand: 'Sakai',
+        status: 'Ready Stock',
+        rateDaily: 1900000,
+        rateMonthly: 45000000,
+        summary: 'Berat 10 Ton • Compaction',
+        image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80',
+        specs: {
+          'Berat Operasional': '10.100 kg',
+          'Lebar Drum': '2.130 mm',
+          'Tenaga Mesin': '125 HP',
+          'Aplikasi': 'Tanah & Aspal',
+          'Tahun Unit': '2022+',
+          'Dukungan SIO': 'Tersedia Operator SIO'
+        }
+      },
+      {
+        id: 'hino-fm-260',
+        name: 'Dump Truck Hino FM 260 JD',
+        category: 'Dump Truck',
+        brand: 'Hino',
+        status: 'Ready Stock',
+        rateDaily: 1450000,
+        rateMonthly: 35000000,
+        summary: 'Kapasitas 24 Ton / 20 m³',
+        image: 'https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=900&q=80',
+        specs: {
+          'Kapasitas Bak': '20 m³ / 24 Ton',
+          'Tenaga Mesin': '260 PS',
+          'Konfigurasi': '6×4 Tronton',
+          'Tahun Unit': '2022+',
+          'Kondisi': 'Siap Angkut Material',
+          'Dukungan SIO': 'Tersedia Driver Berpengalaman'
+        }
+      }
+    ];
+
+    // Data Portofolio Proyek
+    const PROJECTS = [
+      {
+        title: 'Pembangunan Jalan Tol Trans-Jawa Paket 4',
+        category: 'Infrastruktur & Jalan',
+        location: 'Jawa Tengah',
+        status: 'Selesai 100%',
+        equipments: 'Excavator, Roller, Bulldozer',
+        image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        title: 'Gedung Bertingkat Nusantara Office',
+        category: 'Gedung & Komersial',
+        location: 'Jakarta Selatan',
+        status: 'Selesai',
+        equipments: 'Mobile Crane, Excavator, Dump Truck',
+        image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        title: 'Jembatan Bentang Panjang Kali Progo',
+        category: 'Jembatan',
+        location: 'DI Yogyakarta',
+        status: 'Selesai',
+        equipments: 'Crane 50T, Pile Driver, Excavator',
+        image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        title: 'Cut & Fill Kawasan Industri Karawang',
+        category: 'Cut & Fill',
+        location: 'Karawang, Jawa Barat',
+        status: 'Selesai',
+        equipments: '25+ Excavator & Bulldozer',
+        image: 'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    const CATEGORIES = ['Semua', 'Excavator', 'Crane', 'Bulldozer', 'Roller', 'Wheel Loader', 'Dump Truck'];
+    const PROJECT_CATEGORIES = ['Semua Proyek', 'Infrastruktur & Jalan', 'Gedung & Komersial', 'Jembatan', 'Cut & Fill'];
+
+    let activeCategory = 'Semua';
+    let activeProjectCategory = 'Semua Proyek';
+    let selectedUnit = null;
+    let lastCalculationSummary = '';
+
+    // Format Rupiah
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    // Render Filter Chips Katalog
+    function renderCategoryChips() {
+      const container = document.getElementById('categoryChips');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === activeCategory;
+        return `<button onclick="setCategory('${cat}')" class="whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition ${
+          active
+            ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+            : 'bg-white text-slate-600 border-slate-200 hover:border-amber-400 hover:text-slate-900'
+        }">${cat}</button>`;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategoryChips();
+      renderCatalog();
+    }
+
+    // Render Grid Katalog
+    function renderCatalog() {
+      const query = document.getElementById('catalogSearch').value.trim().toLowerCase();
+      const brand = document.getElementById('brandFilter').value;
+      const status = document.getElementById('statusFilter').value;
+
+      const filtered = UNITS.filter(u => {
+        const matchCat = activeCategory === 'Semua' || u.category === activeCategory;
+        const matchBrand = brand === 'Semua' || u.brand === brand;
+        const matchStatus = status === 'Semua' || u.status === status;
+        const matchQuery = !query || u.name.toLowerCase().includes(query) || u.brand.toLowerCase().includes(query) || u.category.toLowerCase().includes(query);
+        return matchCat && matchBrand && matchStatus && matchQuery;
+      });
+
+      const grid = document.getElementById('catalogGrid');
+      const empty = document.getElementById('catalogEmpty');
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(u => `
+        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col group">
+          <div class="relative aspect-[16/10] bg-slate-100 overflow-hidden">
+            <img src="${u.image}" alt="${u.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+            <span class="absolute top-3 left-3 bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
+              ${u.status}
+            </span>
+            <span class="absolute top-3 right-3 bg-slate-900/80 backdrop-blur text-white text-[11px] font-semibold px-2.5 py-1 rounded-full">
+              ${u.brand}
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="text-xs font-semibold text-amber-600 uppercase tracking-wide">${u.category}</div>
+            <h3 class="font-bold text-slate-900 text-lg mt-0.5 leading-snug">${u.name}</h3>
+            <p class="text-xs text-slate-500 mt-1">${u.summary}</p>
+            <div class="mt-4 pt-4 border-t border-slate-100 flex items-end justify-between gap-3">
+              <div>
+                <div class="text-[11px] text-slate-500">Mulai dari</div>
+                <div class="font-extrabold text-slate-900 text-base">${formatRupiah(u.rateDaily)}<span class="text-xs font-medium text-slate-500">/hari</span></div>
+              </div>
+              <button onclick="openUnitModal('${u.id}')" class="bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition shadow-sm shrink-0">
+                Detail &amp; Sewa
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function resetCatalogFilters() {
+      activeCategory = 'Semua';
+      document.getElementById('catalogSearch').value = '';
+      document.getElementById('brandFilter').value = 'Semua';
+      document.getElementById('statusFilter').value = 'Semua';
+      renderCategoryChips();
+      renderCatalog();
+    }
+
+    // Quick Search dari Hero
+    function applyQuickSearch() {
+      const cat = document.getElementById('qsCategory').value;
+      const loc = document.getElementById('qsLocation').value.trim();
+      setCategory(cat);
+      if (loc) {
+        document.getElementById('calcLocation').value = loc;
+        document.getElementById('rfqLocation').value = loc;
+      }
+      document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Menampilkan unit kategori: ${cat}`);
+    }
+
+    // Render Portofolio Proyek
+    function renderProjectFilters() {
+      const container = document.getElementById('projectFilters');
+      container.innerHTML = PROJECT_CATEGORIES.map(cat => {
+        const active = cat === activeProjectCategory;
+        return `<button onclick="setProjectCategory('${cat}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition ${
+          active
+            ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+            : 'bg-white text-slate-600 border-slate-200 hover:border-amber-400'
+        }">${cat}</button>`;
+      }).join('');
+    }
+
+    function setProjectCategory(cat) {
+      activeProjectCategory = cat;
+      renderProjectFilters();
+      renderProjects();
+    }
+
+    function renderProjects() {
+      const filtered = PROJECTS.filter(p => activeProjectCategory === 'Semua Proyek' || p.category === activeProjectCategory);
+      document.getElementById('projectGrid').innerHTML = filtered.map(p => `
+        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+          <div class="aspect-[16/10] bg-slate-100 overflow-hidden">
+            <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="p-4 flex-1 flex flex-col">
+            <span class="self-start text-[11px] font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full mb-2">${p.category}</span>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug mb-2">${p.title}</h3>
+            <div class="text-xs text-slate-500 space-y-1 mt-auto">
+              <div><strong>Lokasi:</strong> ${p.location}</div>
+              <div><strong>Armada:</strong> ${p.equipments}</div>
+              <div class="text-emerald-700 font-semibold">Status: ${p.status}</div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Modal Detail Unit & Kalkulator
+    function openUnitModal(unitId) {
+      selectedUnit = UNITS.find(u => u.id === unitId);
+      if (!selectedUnit) return;
+
+      document.getElementById('mUnitCategory').textContent = `${selectedUnit.category} • ${selectedUnit.brand}`;
+      document.getElementById('mUnitName').textContent = selectedUnit.name;
+      document.getElementById('mUnitImg').src = selectedUnit.image;
+      document.getElementById('mUnitImg').alt = selectedUnit.name;
+
+      document.getElementById('mUnitSpecs').innerHTML = Object.entries(selectedUnit.specs).map(([k, v]) => `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="text-[11px] text-slate-500 font-medium">${k}</div>
+          <div class="text-sm font-bold text-slate-900 mt-0.5">${v}</div>
+        </div>
+      `).join('');
+
+      // Default tanggal mulai: besok
+      const startInput = document.getElementById('calcStartDate');
+      if (!startInput.value) {
+        const d = new Date();
+        d.setDate(d.getDate() + 1);
+        startInput.value = d.toISOString().split('T')[0];
+      }
+
+      const qsDur = document.getElementById('qsDuration').value;
+      document.getElementById('calcDurationType').value = qsDur;
+      onDurationTypeChange();
+
+      document.getElementById('unitModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      lucide.createIcons();
+    }
+
+    function closeUnitModal() {
+      document.getElementById('unitModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function onDurationTypeChange() {
+      const type = document.getElementById('calcDurationType').value;
+      const qtyInput = document.getElementById('calcQty');
+      const qtyLabel = document.getElementById('calcQtyLabel');
+      if (type === 'daily') {
+        qtyLabel.textContent = 'Jumlah Hari (Min. 5)';
+        qtyInput.min = 5;
+        if (Number(qtyInput.value) < 5) qtyInput.value = 5;
+      } else {
+        qtyLabel.textContent = 'Jumlah Bulan (30 Hari)';
+        qtyInput.min = 1;
+        qtyInput.value = 1;
+      }
+      calculateEstimate();
+    }
+
+    function calculateEstimate() {
+      if (!selectedUnit) return;
+      const type = document.getElementById('calcDurationType').value;
+      const minVal = type === 'daily' ? 5 : 1;
+      const qty = Math.max(minVal, Number(document.getElementById('calcQty').value) || minVal);
+      const withOp = document.querySelector('input[name="calcOperator"]:checked').value === 'with';
+      const loc = document.getElementById('calcLocation').value.trim() || 'Belum ditentukan';
+      const startDate = document.getElementById('calcStartDate').value || '-';
+
+      const baseRate = type === 'daily' ? selectedUnit.rateDaily : selectedUnit.rateMonthly;
+      const opRate = type === 'daily' ? 350000 : 6500000;
+      const total = (baseRate + (withOp ? opRate : 0)) * qty;
+      const unitLabel = type === 'daily' ? 'Hari' : 'Bulan';
+
+      document.getElementById('mUnitBasePrice').textContent = formatRupiah(baseRate);
+      document.getElementById('mUnitBaseUnit').textContent = `/ ${unitLabel}`;
+      document.getElementById('calcTotalDisplay').textContent = formatRupiah(total);
+
+      const opText = withOp ? 'Dengan Operator SIO' : 'Lepas Kunci';
+      lastCalculationSummary = `${qty} ${unitLabel} • ${opText} • Mulai ${startDate} • Lokasi: ${loc} • Estimasi: ${formatRupiah(total)}`;
+      document.getElementById('calcSummaryText').textContent = `${qty} ${unitLabel} • ${opText}`;
+
+      const waMsg = encodeURIComponent(
+        `Halo PT. Gekitema Jaya,\nSaya tertarik menyewa *${selectedUnit.name}*.\n` +
+        `• Durasi: ${qty} ${unitLabel}\n` +
+        `• Tanggal Mulai: ${startDate}\n` +
+        `• Operator: ${opText}\n` +
+        `• Lokasi Proyek: ${loc}\n` +
+        `• Estimasi Awal: ${formatRupiah(total)} (belum termasuk BBM & mobilisasi)\n\nMohon info ketersediaan & penawaran resmi. Terima kasih.`
+      );
+      document.getElementById('calcWaLink').href = `https://wa.me/6281234567880?text=${waMsg}`;
+    }
+
+    // Modal RFQ
+    function openRfqModal({ type = 'equipment_rental', unitName = '', notes = '' } = {}) {
+      document.getElementById('rfqType').value = type;
+      document.getElementById('rfqUnit').value = unitName;
+      document.getElementById('rfqNotes').value = notes;
+      document.getElementById('rfqModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      lucide.createIcons();
+    }
+
+    function openRfqFromCalculator() {
+      const unitName = selectedUnit ? selectedUnit.name : '';
+      const loc = document.getElementById('calcLocation').value.trim();
+      closeUnitModal();
+      if (loc) document.getElementById('rfqLocation').value = loc;
+      openRfqModal({
+        type: 'equipment_rental',
+        unitName,
+        notes: lastCalculationSummary ? `Rincian kalkulator: ${lastCalculationSummary}` : ''
+      });
+    }
+
+    function closeRfqModal() {
+      document.getElementById('rfqModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function submitRfq(e) {
+      e.preventDefault();
+      const payload = {
+        id: 'RFQ-' + Date.now().toString().slice(-6),
+        type: document.getElementById('rfqType').value,
+        unit: document.getElementById('rfqUnit').value.trim(),
+        name: document.getElementById('rfqName').value.trim(),
+        company: document.getElementById('rfqCompany').value.trim(),
+        phone: document.getElementById('rfqPhone').value.trim(),
+        location: document.getElementById('rfqLocation').value.trim(),
+        notes: document.getElementById('rfqNotes').value.trim(),
+        createdAt: new Date().toISOString()
+      };
+
+      const saved = JSON.parse(localStorage.getItem('gekitema_rfq_requests') || '[]');
+      saved.unshift(payload);
+      localStorage.setItem('gekitema_rfq_requests', JSON.stringify(saved));
+
+      document.getElementById('rfqForm').reset();
+      closeRfqModal();
+      showToast(`Pengajuan ${payload.id} berhasil terkirim! Tim kami segera menghubungi Anda.`);
+    }
+
+    // Mobile Menu & Toast
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 4000);
+    }
+
+    // Inisialisasi
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+      renderCategoryChips();
+      renderCatalog();
+      renderProjectFilters();
+      renderProjects();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
