@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PT.  Sugih Ardhikarya Hutama — Jasa Konstruksi & Sewa Alat Berat</title>
+  <title>PT. Sugih Ardhikarya Hutama — Jasa Konstruksi & Sewa Alat Berat</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -80,7 +80,7 @@
             </svg>
           </div>
           <div class="leading-tight">
-            <div class="font-extrabold text-slate-900 tracking-tight text-sm sm:text-base">PT. SUGIH ARDHIKARYA HUTAMAA</div>
+            <div class="font-extrabold text-slate-900 tracking-tight text-sm sm:text-base">PT. SUGIH ARDHIKARYA HUTAMA</div>
             <div class="text-[11px] font-semibold text-amber-600 tracking-widest uppercase">Konstruksi & Alat Berat</div>
           </div>
         </a>
@@ -363,7 +363,7 @@
               </svg>
             </div>
             <div>
-              <div class="font-extrabold text-white text-sm tracking-tight">PT. SUGIIH ARHIKARYA HUTAMAA</div>
+              <div class="font-extrabold text-white text-sm tracking-tight">PT. SUGIH ARDHIKARYA HUTAMA</div>
               <div class="text-[10px] font-semibold text-amber-400 tracking-widest uppercase">Konstruksi &amp; Alat Berat</div>
             </div>
           </div>
@@ -405,14 +405,14 @@
             </li>
             <li class="flex items-center gap-2.5">
               <i data-lucide="mail" class="w-4 h-4 text-amber-400 shrink-0"></i>
-              <span>sales@gekitemajaya.co.id</span>
+              <span>sales@sugihardhikaryahutama.co.id</span>
             </li>
           </ul>
         </div>
       </div>
 
       <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
-        <div>&copy; <span id="currentYear"></span> PT. Sugih Arhikarya Hutama. Seluruh hak cipta dilindungi.</div>
+        <div>&copy; <span id="currentYear"></span> PT. Sugih Ardhikarya Hutama. Seluruh hak cipta dilindungi.</div>
         <div>Katalog &amp; RFQ Terintegrasi • Respons Cepat 24/7</div>
       </div>
     </div>
@@ -996,7 +996,7 @@
       document.getElementById('calcSummaryText').textContent = `${qty} ${unitLabel} • ${opText}`;
 
       const waMsg = encodeURIComponent(
-        `Halo PT. Gekitema Jaya,\nSaya tertarik menyewa *${selectedUnit.name}*.\n` +
+        `Halo PT. Sugih Ardhikarya Hutama,\nSaya tertarik menyewa *${selectedUnit.name}*.\n` +
         `• Durasi: ${qty} ${unitLabel}\n` +
         `• Tanggal Mulai: ${startDate}\n` +
         `• Operator: ${opText}\n` +
@@ -1047,9 +1047,9 @@
         createdAt: new Date().toISOString()
       };
 
-      const saved = JSON.parse(localStorage.getItem('gekitema_rfq_requests') || '[]');
+      const saved = JSON.parse(localStorage.getItem('sugih_ardhikarya_rfq_requests') || '[]');
       saved.unshift(payload);
-      localStorage.setItem('gekitema_rfq_requests', JSON.stringify(saved));
+      localStorage.setItem('sugih_ardhikarya_rfq_requests', JSON.stringify(saved));
 
       document.getElementById('rfqForm').reset();
       closeRfqModal();
